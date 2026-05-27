@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYPHOR — МАГАЗИН</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #0f0f0f;
+    --bg3: #141414;
+    --glass: rgba(255,255,255,0.03);
+    --glass-border: rgba(255,255,255,0.07);
+    --purple: #8b5cf6;
+    --purple-dim: rgba(139,92,246,0.15);
+    --purple-glow: rgba(139,92,246,0.4);
+    --blue: #3b82f6;
+    --blue-dim: rgba(59,130,246,0.12);
+    --cyan: #06b6d4;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --text-dim: #64748b;
+    --text-muted: #334155;
+    --mono: 'Share Tech Mono', monospace;
+    --display: 'Orbitron', monospace;
+    --body: 'Rajdhani', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(139,92,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,92,246,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Ambient glow */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(139,92,246,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px;
+    height: 64px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .logo {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #fff 30%, var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header-right {
+    display: flex; align-items: center; gap: 24px;
+  }
+
+  .balance-badge {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    background: var(--purple-dim);
+    border: 1px solid rgba(139,92,246,0.3);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .balance-badge:hover { background: rgba(139,92,246,0.25); }
+  .balance-badge .hex { color: var(--purple); font-size: 16px; }
+  .balance-amount { color: #fff; }
+
+  .nav-tabs {
+    display: flex; gap: 4px;
+  }
+  .nav-tab {
+    padding: 8px 20px;
+    border: none; background: transparent;
+    color: var(--text-dim);
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .nav-tab.active {
+    color: var(--purple);
+    background: var(--purple-dim);
+  }
+  .nav-tab.active::after {
+    content: '';
+    position: absolute; bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 60%; height: 1px;
+    background: var(--purple);
+    box-shadow: 0 0 8px var(--purple);
+  }
+  .nav-tab:hover:not(.active) { color: var(--text); background: var(--glass); }
+
+  /* ── PAGES ── */
+  .page { display: none; padding: 40px 32px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; animation: fadein 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 32px;
+  }
+
+  /* ── GLASS CARD ── */
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .glass-card:hover { border-color: rgba(139,92,246,0.2); }
+
+  /* ── SHOP PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 28px 24px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .product-card:hover {
+    border-color: rgba(139,92,246,0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(139,92,246,0.08);
+  }
+  .product-card:hover::before { opacity: 1; }
+
+  .product-icon {
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--purple-dim);
+    border: 1px solid rgba(139,92,246,0.2);
+    border-radius: 8px;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .product-name {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .product-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-price {
+    font-family: var(--mono);
+    font-size: 20px;
+    color: #fff;
+  }
+  .product-price span { font-size: 13px; color: var(--purple); }
+
+  .btn-buy {
+    padding: 9px 22px;
+    background: linear-gradient(135deg, var(--purple), #6d28d9);
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-buy::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .btn-buy:hover { transform: scale(1.04); box-shadow: 0 0 20px var(--purple-glow); }
+  .btn-buy:hover::after { opacity: 1; }
+  .btn-buy:active { transform: scale(0.97); }
+
+  /* ── PAYMENT METHODS ── */
+  .pay-methods {
+    display: flex; gap: 8px; margin: 10px 0 0;
+  }
+  .pay-chip {
+    padding: 3px 10px;
+    border: 1px solid var(--glass-border);
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  /* ── HISTORY PAGE ── */
+  .history-controls {
+    display: flex; gap: 12px; align-items: center; margin-bottom: 24px; flex-wrap: wrap;
+  }
+
+  .search-box {
+    flex: 1; min-width: 200px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 16px;
+    height: 42px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 5px;
+  }
+  .search-box input {
+    flex: 1; border: none; background: transparent;
+    color: var(--text); font-family: var(--mono); font-size: 13px;
+    outline: none;
+  }
+  .search-box input::placeholder { color: var(--text-muted); }
+  .search-icon { color: var(--text-dim); font-size: 14px; }
+
+  .filter-tabs {
+    display: flex; gap: 4px;
+  }
+  .filter-tab {
+    padding: 8px 18px;
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    border-radius: 4px;
+    color: var(--text-dim);
+    font-family: var(--display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-tab.active { border-color: var(--purple); color: var(--purple); background: var(--purple-dim); }
+  .filter-tab:hover:not(.active) { border-color: rgba(255,255,255,0.15); color: var(--text); }
+
+  .orders-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .order-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 160px 100px 90px;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s;
+    animation: slidein 0.3s ease both;
+  }
+  @keyframes slidein { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+  .order-row:hover {
+    border-color: rgba(139,92,246,0.3);
+    background: rgba(139,92,246,0.05);
+    transform: translateX(3px);
+  }
+
+  .order-id {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--purple);
+  }
+  .order-product {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .order-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .order-price {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: #fff;
+    text-align: right;
+  }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .status-badge.paid { background: rgba(16,185,129,0.12); color: var(--green); border: 1px solid rgba(16,185,129,0.25); }
+  .status-badge.paid::before { content: '●'; font-size: 8px; }
+  .status-badge.pending { background: rgba(245,158,11,0.12); color: var(--yellow); border: 1px solid rgba(245,158,11,0.25); }
+  .status-badge.pending::before { content: '◎'; font-size: 9px; }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 13px;
+    border: 1px dashed var(--text-muted);
+    border-radius: 8px;
+  }
+  .empty-state .big { font-size: 36px; margin-bottom: 12px; opacity: 0.3; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; animation: fadein 0.2s ease; }
+
+  .receipt {
+    position: relative;
+    width: 100%; max-width: 480px;
+    background: rgba(14,14,14,0.97);
+    border: 1px solid rgba(139,92,246,0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(139,92,246,0.1),
+      0 30px 80px rgba(0,0,0,0.8),
+      0 0 60px rgba(139,92,246,0.1);
+    animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Receipt shimmer top */
+  .receipt::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--purple), var(--blue), var(--purple), transparent);
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+
+  .receipt-header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--glass-border);
+    position: relative;
+  }
+  .receipt-logo {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, #fff 30%, var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+  .receipt-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+  }
+  .receipt-status {
+    position: absolute; top: 28px; right: 32px;
+  }
+
+  .receipt-body { padding: 24px 32px; }
+
+  .receipt-id {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--purple);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .receipt-id::before { content: '//'; opacity: 0.4; }
+
+  .receipt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .receipt-field { }
+  .receipt-field.full { grid-column: 1 / -1; }
+  .receipt-field label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .receipt-field .value {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: #fff;
+  }
+  .receipt-field .value.price {
+    font-size: 22px;
+    color: var(--purple);
+    font-weight: 700;
+  }
+
+  .receipt-divider {
+    border: none;
+    border-top: 1px dashed rgba(255,255,255,0.08);
+    margin: 20px 0;
+  }
+
+  .receipt-total {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--purple-dim);
+    border: 1px solid rgba(139,92,246,0.2);
+    border-radius: 6px;
+    margin-bottom: 24px;
+  }
+  .receipt-total .label {
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+  }
+  .receipt-total .amount {
+    font-family: var(--mono);
+    font-size: 24px;
+    color: #fff;
+    font-weight: 700;
+  }
+  .receipt-total .amount span { font-size: 14px; color: var(--purple); }
+
+  .receipt-pay-method {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .receipt-pay-method .method-icon { font-size: 16px; }
+  .receipt-pay-method strong { color: #fff; }
+
+  .receipt-actions {
+    display: flex; gap: 10px;
+    padding: 20px 32px;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .btn-receipt {
+    flex: 1;
+    padding: 11px 16px;
+    border-radius: 5px;
+    font-family: var(--display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-receipt.primary {
+    background: linear-gradient(135deg, var(--purple), #6d28d9);
+    border: none; color: #fff;
+  }
+  .btn-receipt.primary:hover { box-shadow: 0 0 20px var(--purple-glow); transform: translateY(-1px); }
+  .btn-receipt.secondary {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-dim);
+  }
+  .btn-receipt.secondary:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
+  .btn-receipt.close {
+    background: transparent;
+    border: 1px solid rgba(239,68,68,0.2);
+    color: rgba(239,68,68,0.6);
+    flex: 0; padding: 11px 18px;
+  }
+  .btn-receipt.close:hover { border-color: rgba(239,68,68,0.5); color: var(--red); }
+
+  /* ── TOAST ── */
+  .toast-container {
+    position: fixed; bottom: 32px; right: 32px; z-index: 9999;
+    display: flex; flex-direction: column; gap: 10px;
+    pointer-events: none;
+  }
+
+  .toast {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 20px;
+    background: rgba(14,14,14,0.97);
+    border: 1px solid var(--glass-border);
+    border-radius: 7px;
+    min-width: 280px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    animation: toastIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both,
+               toastOut 0.3s ease 3.7s both;
+    pointer-events: auto;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(40px) scale(0.9); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  @keyframes toastOut {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(40px); }
+  }
+  .toast.success { border-color: rgba(16,185,129,0.3); }
+  .toast.error { border-color: rgba(239,68,68,0.3); }
+  .toast.info { border-color: rgba(139,92,246,0.3); }
+  .toast-icon { font-size: 18px; }
+  .toast-text { font-family: var(--mono); font-size: 12px; color: var(--text); }
+  .toast-text strong { color: #fff; display: block; margin-bottom: 2px; font-size: 13px; }
+
+  /* ── PAYMENT ANIMATION ── */
+  .pay-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(10px);
+    align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .pay-overlay.show { display: flex; animation: fadein 0.3s ease; }
+
+  .pay-anim {
+    text-align: center;
+  }
+  .pay-circle {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 2px solid rgba(139,92,246,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+  .pay-circle::before {
+    content: '';
+    position: absolute; inset: -8px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--purple);
+    animation: spin 0.8s linear infinite;
+  }
+  .pay-circle::after {
+    content: '';
+    position: absolute; inset: -16px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    border-top-color: rgba(59,130,246,0.4);
+    animation: spin 1.2s linear infinite reverse;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pay-icon { font-size: 36px; }
+  .pay-text {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  .pay-status-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--purple);
+    animation: pulse 1s ease infinite alternate;
+  }
+  @keyframes pulse { from { opacity: 0.4; } to { opacity: 1; } }
+  .pay-success-icon {
+    display: none;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(16,185,129,0.12);
+    border: 2px solid var(--green);
+    align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 40px rgba(16,185,129,0.3);
+    animation: successPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes successPop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .header { padding: 0 16px; }
+    .page { padding: 24px 16px; }
+    .order-row {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+    }
+    .order-date { grid-column: 1 / -1; }
+    .receipt-grid { grid-template-columns: 1fr; }
+    .receipt-header, .receipt-body, .receipt-actions { padding-left: 20px; padding-right: 20px; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 2px; }
+
+  /* ── HISTORY HEADER ── */
+  .orders-header {
+    display: grid;
+    grid-template-columns: 160px 1fr 160px 100px 90px;
+    gap: 16px;
+    padding: 10px 24px;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 7px;
+    padding: 18px 20px;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .stat-value {
+    font-family: var(--mono);
+    font-size: 22px;
+    color: #fff;
+    font-weight: 700;
+  }
+  .stat-value span { font-size: 13px; color: var(--purple); }
+  @media (max-width: 700px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">ZYPHOR</div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('shop')">МАГАЗИН</button>
+    <button class="nav-tab" onclick="showPage('history')">ИСТОРИЯ</button>
+  </nav>
+  <div class="header-right">
+    <div class="balance-badge" onclick="addBalance()">
+      <span class="hex">⬡</span>
+      <span class="balance-amount" id="balance-display">0</span>
+      <span style="color:var(--text-dim);font-size:11px"> монет</span>
+    </div>
+  </div>
+</header>
+
+<!-- SHOP PAGE -->
+<div class="page active" id="page-shop">
+  <div class="section-label">// ПОТРАТЬ МОНЕТЫ</div>
+  <h2 class="section-title">МАГАЗИН</h2>
+
+  <div class="stats-row" id="shop-stats">
+    <div class="stat-card">
+      <div class="stat-label">БАЛАНС</div>
+      <div class="stat-value" id="stat-balance">0 <span>монет</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">ЗАКАЗОВ</div>
+      <div class="stat-value" id="stat-orders">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">ПОТРАЧЕНО</div>
+      <div class="stat-value" id="stat-spent">0 <span>монет</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">СТАТУС</div>
+      <div class="stat-value" style="color:var(--green);font-size:14px;letter-spacing:2px">ONLINE</div>
+    </div>
+  </div>
+
+  <div class="products-grid" id="products-grid"></div>
+</div>
+
+<!-- HISTORY PAGE -->
+<div class="page" id="page-history">
+  <div class="section-label">// ЖУРНАЛ ТРАНЗАКЦИЙ</div>
+  <h2 class="section-title">ИСТОРИЯ ПОКУПОК</h2>
+
+  <div class="history-controls">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search-input" placeholder="Поиск по ID заказа..." oninput="renderHistory()">
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="setFilter('all',this)">ВСЕ</button>
+      <button class="filter-tab" onclick="setFilter('paid',this)">PAID</button>
+      <button class="filter-tab" onclick="setFilter('pending',this)">PENDING</button>
+    </div>
+  </div>
+
+  <div class="orders-header">
+    <span>ID ЗАКАЗА</span>
+    <span>ТОВАР</span>
+    <span>ДАТА</span>
+    <span style="text-align:right">СУММА</span>
+    <span>СТАТУС</span>
+  </div>
+
+  <div class="orders-list" id="orders-list"></div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="receipt" id="receipt-card">
+    <div class="receipt-header">
+      <div class="receipt-logo">ZYPHOR</div>
+      <div class="receipt-sub">// ЧЕК ТРАНЗАКЦИИ</div>
+      <div class="receipt-status" id="receipt-status-badge"></div>
+    </div>
+    <div class="receipt-body">
+      <div class="receipt-id" id="receipt-id">ZYPH-00000</div>
+      <div class="receipt-grid">
+        <div class="receipt-field">
+          <label>ТОВАР</label>
+          <div class="value" id="r-product">—</div>
+        </div>
+        <div class="receipt-field">
+          <label>КОЛИЧЕСТВО</label>
+          <div class="value" id="r-qty">—</div>
+        </div>
+        <div class="receipt-field">
+          <label>ДАТА</label>
+          <div class="value" id="r-date">—</div>
+        </div>
+        <div class="receipt-field">
+          <label>ВРЕМЯ</label>
+          <div class="value" id="r-time">—</div>
+        </div>
+        <div class="receipt-field">
+          <label>ЦЕНА ЗА ШТ.</label>
+          <div class="value" id="r-price">—</div>
+        </div>
+        <div class="receipt-field">
+          <label>СПОСОБ ОПЛАТЫ</label>
+          <div class="value" id="r-method">—</div>
+        </div>
+      </div>
+      <hr class="receipt-divider">
+      <div class="receipt-total">
+        <span class="label">ИТОГО</span>
+        <span class="amount" id="r-total">0 <span>монет</span></span>
+      </div>
+      <div class="receipt-pay-method" id="r-pay-detail">
+        <span class="method-icon">💳</span>
+        <span>Оплата через <strong id="r-method-full">—</strong> · Confirmed</span>
+      </div>
+    </div>
+    <div class="receipt-actions">
+      <button class="btn-receipt primary" onclick="downloadPDF()">⬇ СКАЧАТЬ PDF</button>
+      <button class="btn-receipt secondary" onclick="copyReceipt()">⎘ КОПИРОВАТЬ</button>
+      <button class="btn-receipt close" onclick="closeModalDirect()">✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT ANIMATION OVERLAY -->
+<div class="pay-overlay" id="pay-overlay">
+  <div class="pay-anim" id="pay-anim-content">
+    <div class="pay-circle"><div class="pay-icon">⬡</div></div>
+    <div class="pay-text">ОБРАБОТКА ПЛАТЕЖА</div>
+    <div class="pay-status-text" id="pay-status-text">Инициализация транзакции...</div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ─────────────────────────────────────────────
+//  DATA
+// ─────────────────────────────────────────────
+const PRODUCTS = [
+  { id: 'vip', icon: '👑', name: 'VIP РАНГ', desc: 'Элитный ранг с эксклюзивными каналами, кастомным ником и приоритетной поддержкой.', price: 500, methods: ['Card','Crypto','Balance'] },
+  { id: 'boost', icon: '⚡', name: 'NITRO BOOST', desc: 'Моментальный буст сервера. Улучшенный звук, эмодзи и кастомный инвайт.', price: 250, methods: ['Card','Balance'] },
+  { id: 'coins', icon: '⬡', name: 'ПАКЕТ МОНЕТ ×500', desc: '500 серверных монет для участия в ивентах, квестах и розыгрышах.', price: 150, methods: ['Card','Crypto'] },
+  { id: 'role', icon: '🛡️', name: 'КАСТОМ РОЛЬ', desc: 'Роль с любым именем и цветом. Отображается выше всех стандартных ролей.', price: 300, methods: ['Balance','Crypto'] },
+  { id: 'event', icon: '🎮', name: 'EVENT PASS', desc: 'Доступ ко всем закрытым турнирам и ивентам текущего сезона.', price: 200, methods: ['Card','Balance'] },
+  { id: 'badge', icon: '🏆', name: 'ОГ BADGE', desc: 'Уникальный значок оригинального участника. Ограниченный выпуск.', price: 750, methods: ['Crypto'] },
+];
+
+const PAY_METHODS = {
+  'Card': { icon: '💳', label: 'Bank Card' },
+  'Crypto': { icon: '₿', label: 'Cryptocurrency' },
+  'Balance': { icon: '⬡', label: 'ZYPHOR Balance' },
+};
+
+let balance = parseInt(localStorage.getItem('zyph_balance') || '1000');
+let orders = JSON.parse(localStorage.getItem('zyph_orders') || '[]');
+let currentFilter = 'all';
+let currentReceipt = null;
+
+// ─────────────────────────────────────────────
+//  UTILS
+// ─────────────────────────────────────────────
+function genOrderId() {
+  return 'ZYPH-' + Math.floor(10000 + Math.random() * 89999);
+}
+function fmtDate(ts) {
+  const d = new Date(ts);
+  return d.toLocaleDateString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric' });
+}
+function fmtTime(ts) {
+  const d = new Date(ts);
+  return d.toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+}
+function saveData() {
+  localStorage.setItem('zyph_balance', balance);
+  localStorage.setItem('zyph_orders', JSON.stringify(orders));
+}
+
+// ─────────────────────────────────────────────
+//  BALANCE
+// ─────────────────────────────────────────────
+function updateBalanceUI() {
+  document.getElementById('balance-display').textContent = balance.toLocaleString();
+  document.getElementById('stat-balance').innerHTML = balance.toLocaleString() + ' <span>монет</span>';
+  const spent = orders.reduce((a, o) => a + o.total, 0);
+  document.getElementById('stat-spent').innerHTML = spent.toLocaleString() + ' <span>монет</span>';
+  document.getElementById('stat-orders').textContent = orders.length;
+}
+
+function addBalance() {
+  balance += 500;
+  saveData();
+  updateBalanceUI();
+  showToast('⬡', 'Баланс пополнен', '+500 монет добавлено', 'info');
+}
+
+// ─────────────────────────────────────────────
+//  PRODUCTS
+// ─────────────────────────────────────────────
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = PRODUCTS.map(p => {
+    const methodsHtml = p.methods.map(m =>
+      `<span class="pay-chip">${PAY_METHODS[m].icon} ${m}</span>`
+    ).join('');
+    return `
+    <div class="product-card">
+      <div class="product-icon">${p.icon}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-desc">${p.desc}</div>
+      <div class="pay-methods">${methodsHtml}</div>
+      <div class="product-footer" style="margin-top:16px">
+        <div class="product-price">${p.price.toLocaleString()} <span>монет</span></div>
+        <button class="btn-buy" onclick="buyProduct('${p.id}')">КУПИТЬ</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────
+//  BUY FLOW
+// ─────────────────────────────────────────────
+function buyProduct(pid) {
+  const product = PRODUCTS.find(p => p.id === pid);
+  if (!product) return;
+  if (balance < product.price) {
+    showToast('⚠', 'Недостаточно монет', `Нужно ещё ${product.price - balance} монет`, 'error');
+    return;
+  }
+  showPaymentAnimation(product);
+}
+
+function showPaymentAnimation(product) {
+  const overlay = document.getElementById('pay-overlay');
+  const statusText = document.getElementById('pay-status-text');
+  const animContent = document.getElementById('pay-anim-content');
+  overlay.classList.add('show');
+
+  const steps = [
+    'Инициализация транзакции...',
+    'Проверка баланса...',
+    'Подтверждение платежа...',
+    'Запись в блокчейн...',
+    'Транзакция подтверждена!'
+  ];
+  let i = 0;
+  const iv = setInterval(() => {
+    statusText.textContent = steps[i];
+    i++;
+    if (i >= steps.length) {
+      clearInterval(iv);
+      setTimeout(() => {
+        // Show success
+        animContent.innerHTML = `
+          <div class="pay-success-icon" style="display:flex">✓</div>
+          <div class="pay-text" style="color:var(--green)">ОПЛАТА ПРОШЛА</div>
+          <div class="pay-status-text" style="color:var(--green);animation:none">Транзакция подтверждена</div>
+        `;
+        setTimeout(() => {
+          overlay.classList.remove('show');
+          // Reset anim content
+          animContent.innerHTML = `
+            <div class="pay-circle"><div class="pay-icon">⬡</div></div>
+            <div class="pay-text">ОБРАБОТКА ПЛАТЕЖА</div>
+            <div class="pay-status-text" id="pay-status-text">Инициализация транзакции...</div>
+          `;
+          completeOrder(product);
+        }, 900);
+      }, 400);
+    }
+  }, 340);
+}
+
+function completeOrder(product) {
+  const method = product.methods[Math.floor(Math.random() * product.methods.length)];
+  const isPaid = Math.random() > 0.15;
+  const order = {
+    id: genOrderId(),
+    productId: product.id,
+    productName: product.name,
+    productIcon: product.icon,
+    price: product.price,
+    qty: 1,
+    total: product.price,
+    method,
+    status: isPaid ? 'paid' : 'pending',
+    ts: Date.now(),
+  };
+  balance -= product.price;
+  orders.unshift(order);
+  saveData();
+  updateBalanceUI();
+  showToast('✓', 'Заказ оформлен', `${order.id} — ${product.name}`, 'success');
+  openReceipt(order);
+}
+
+// ─────────────────────────────────────────────
+//  RECEIPT
+// ─────────────────────────────────────────────
+function openReceipt(order) {
+  currentReceipt = order;
+  document.getElementById('receipt-id').textContent = order.id;
+  document.getElementById('r-product').textContent = order.productIcon + ' ' + order.productName;
+  document.getElementById('r-qty').textContent = order.qty;
+  document.getElementById('r-date').textContent = fmtDate(order.ts);
+  document.getElementById('r-time').textContent = fmtTime(order.ts);
+  document.getElementById('r-price').textContent = order.price.toLocaleString() + ' монет';
+  document.getElementById('r-method').textContent = PAY_METHODS[order.method].icon + ' ' + order.method;
+  document.getElementById('r-method-full').textContent = PAY_METHODS[order.method].label;
+  document.getElementById('r-total').innerHTML = order.total.toLocaleString() + ' <span>монет</span>';
+  document.getElementById('r-pay-detail').querySelector('.method-icon').textContent = PAY_METHODS[order.method].icon;
+
+  const badge = document.getElementById('receipt-status-badge');
+  badge.innerHTML = `<span class="status-badge ${order.status}">${order.status.toUpperCase()}</span>`;
+
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal').classList.remove('open');
+  renderHistory();
+}
+
+function downloadPDF() {
+  showToast('⬇', 'PDF генерируется...', 'Файл будет готов через секунду', 'info');
+  setTimeout(() => showToast('✓', 'PDF скачан', `Чек ${currentReceipt?.id || ''}.pdf`, 'success'), 1200);
+}
+
+function copyReceipt() {
+  if (!currentReceipt) return;
+  const o = currentReceipt;
+  const text = `ZYPHOR RECEIPT\n——————————————\nID: ${o.id}\nТовар: ${o.productName}\nСумма: ${o.total} монет\nМетод: ${o.method}\nСтатус: ${o.status.toUpperCase()}\nДата: ${fmtDate(o.ts)} ${fmtTime(o.ts)}`;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('⎘', 'Скопировано!', 'Чек скопирован в буфер', 'success');
+  }).catch(() => {
+    showToast('⚠', 'Ошибка', 'Не удалось скопировать', 'error');
+  });
+}
+
+// ─────────────────────────────────────────────
+//  HISTORY
+// ─────────────────────────────────────────────
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderHistory();
+}
+
+function renderHistory() {
+  const query = (document.getElementById('search-input')?.value || '').toLowerCase();
+  let list = [...orders];
+
+  if (currentFilter !== 'all') list = list.filter(o => o.status === currentFilter);
+  if (query) list = list.filter(o => o.id.toLowerCase().includes(query));
+
+  const container = document.getElementById('orders-list');
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-state"><div class="big">⬡</div>Заказов не найдено</div>`;
+    return;
+  }
+  container.innerHTML = list.map((o, i) => `
+    <div class="order-row" style="animation-delay:${i * 0.04}s" onclick='openReceipt(${JSON.stringify(o)})'>
+      <span class="order-id">${o.id}</span>
+      <span class="order-product">${o.productIcon} ${o.productName}</span>
+      <span class="order-date">${fmtDate(o.ts)} ${fmtTime(o.ts)}</span>
+      <span class="order-price">${o.total.toLocaleString()} <span style="font-size:11px;color:var(--purple)">монет</span></span>
+      <span class="status-badge ${o.status}">${o.status.toUpperCase()}</span>
+    </div>
+  `).join('');
+}
+
+// ─────────────────────────────────────────────
+//  NAVIGATION
+// ─────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'history') renderHistory();
+}
+
+// ─────────────────────────────────────────────
+//  TOAST
+// ─────────────────────────────────────────────
+function showToast(icon, title, msg, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span class="toast-icon">${icon}</span><div class="toast-text"><strong>${title}</strong>${msg}</div>`;
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 4200);
+}
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+renderProducts();
+updateBalanceUI();
+</script>
+</body>
+</html>
